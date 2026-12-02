@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="45mm" height="45mm">
+  <g transform="translate(80,80)">
+    <!-- Base Chassis -->
+    <rect x="-60" y="-60" width="120" height="120" rx="24" ry="24" fill="#396c85" stroke="#314b58" stroke-width="6" />
+    <!-- Center Dome / LED Badge -->
+    <circle cx="0" cy="0" r="20" fill="#ffffff" stroke="#314b58" stroke-width="3" />
+    <circle cx="0" cy="0" r="11" fill="#27ae60" />
+    <!-- Radio Waves -->
+    <path d="M -34 -34 A 48 48 0 0 1 34 -34" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+    <path d="M -46 -46 A 65 65 0 0 1 46 -46" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+    <path d="M -34 34 A 48 48 0 0 0 34 34" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+    <path d="M -46 46 A 65 65 0 0 0 46 46" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+  </g>
+</svg>

@@ -1,0 +1,2370 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "metadata": {
+    "title": "Normes d'entreprise et Référentiel Réseau HEG Genève",
+    "institution": "Haute École de Gestion de Genève (HEG)",
+    "module": "Module 63-13 : Infrastructure et réseaux",
+    "filiere": "Informatique de gestion",
+    "version": "2024-2025",
+    "source": "business_norm_networks.pdf",
+    "description": "Base de données exhaustive pour l'attribution des adresses IP, le dimensionnement des topologies et la configuration des équipements par salle de labo."
+  },
+  "infrastructure_services": {
+    "dns": {
+      "principal": "10.136.232.240",
+      "auxiliaire": "10.136.232.250"
+    },
+    "ntp": {
+      "reseau_fixe": "10.136.0.21",
+      "reseau_isole": "172.16.0.1"
+    },
+    "dhcp": {
+      "serveur_fixe": "10.136.0.100",
+      "serveur_isole": "172.16.0.1",
+      "plages_isolees": "4 plages DHCP en 192.168.255.x/26"
+    },
+    "wins": [
+      "160.53.236.30",
+      "160.53.236.60"
+    ],
+    "routing": {
+      "eigrp_as_fixe": 65100,
+      "eigrp_as_isole": 65200,
+      "sorties_autorisees_isole": [
+        "172.16.0.0/20",
+        "192.168.0.0/16"
+      ]
+    }
+  },
+  "enterprise_norms": {
+    "switch_and_router": [
+      "Nommage obligatoire de chaque élément réseau (hostname)",
+      "Mot de passe obligatoire sur la console, le port auxiliaire et les lignes virtuelles VTY",
+      "Mot de passe d'accès au mode privilégié sécurisé (enable secret)",
+      "Chiffrement des mots de passe en mémoire vive et configuration (service password-encryption)",
+      "Description explicite sur toutes les interfaces connectées (description <texte>)"
+    ],
+    "router": [
+      "L'adresse IP la plus petite est affectée sur l'interface la plus proche du 'Réseau cantonal'",
+      "L'interface DCE (avec commande clock rate) est positionnée du côté du 'Réseau cantonal'"
+    ],
+    "switch": [
+      "Adresse IP d'administration configurée sur l'interface SVI VLAN 1",
+      "Passerelle par défaut configurée obligatoirement (ip default-gateway)"
+    ],
+    "ip_allocation_rules": {
+      "description": "Attribution stricte par tranches d'adresses selon le masque de sous-réseau utilisé."
+    }
+  },
+  "allocation_plan_by_mask": {
+    "/22": {
+      "total_addresses": 1024,
+      "mask_decimal": "255.255.252.0",
+      "wildcard": "0.0.3.255",
+      "categories": {
+        "routeurs": {
+          "count": 4,
+          "offset_start": 1,
+          "offset_end": 4,
+          "desc": "x.1 - x.4"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 5,
+          "offset_end": 5,
+          "desc": "x.5"
+        },
+        "equipements_telecom": {
+          "count": 64,
+          "offset_start": 6,
+          "offset_end": 69,
+          "desc": "x.6 - x.69"
+        },
+        "serveurs": {
+          "count": 32,
+          "offset_start": 70,
+          "offset_end": 101,
+          "desc": "x.70 - x.101"
+        },
+        "ressources_partagees": {
+          "count": 160,
+          "offset_start": 102,
+          "offset_end": 261,
+          "desc": "x.102 - (x+1).5"
+        },
+        "invites": {
+          "count": 24,
+          "offset_start": 262,
+          "offset_end": 285,
+          "desc": "(x+1).6 - (x+1).29"
+        },
+        "utilisateurs": {
+          "count": 737,
+          "offset_start": 286,
+          "offset_end": 1022,
+          "desc": "(x+1).30 - (x+3).254"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 1023,
+          "offset_end": 1023,
+          "desc": "(x+3).255"
+        }
+      }
+    },
+    "/23": {
+      "total_addresses": 512,
+      "mask_decimal": "255.255.254.0",
+      "wildcard": "0.0.1.255",
+      "categories": {
+        "routeurs": {
+          "count": 4,
+          "offset_start": 1,
+          "offset_end": 4,
+          "desc": "x.1 - x.4"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 5,
+          "offset_end": 5,
+          "desc": "x.5"
+        },
+        "equipements_telecom": {
+          "count": 32,
+          "offset_start": 6,
+          "offset_end": 37,
+          "desc": "x.6 - x.37"
+        },
+        "serveurs": {
+          "count": 16,
+          "offset_start": 38,
+          "offset_end": 53,
+          "desc": "x.38 - x.53"
+        },
+        "ressources_partagees": {
+          "count": 80,
+          "offset_start": 54,
+          "offset_end": 133,
+          "desc": "x.54 - x.133"
+        },
+        "invites": {
+          "count": 16,
+          "offset_start": 134,
+          "offset_end": 149,
+          "desc": "x.134 - x.149"
+        },
+        "utilisateurs": {
+          "count": 361,
+          "offset_start": 150,
+          "offset_end": 510,
+          "desc": "x.150 - (x+1).254"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 511,
+          "offset_end": 511,
+          "desc": "(x+1).255"
+        }
+      }
+    },
+    "/24": {
+      "total_addresses": 256,
+      "mask_decimal": "255.255.255.0",
+      "wildcard": "0.0.0.255",
+      "categories": {
+        "routeurs": {
+          "count": 4,
+          "offset_start": 1,
+          "offset_end": 4,
+          "desc": ".1 - .4"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 5,
+          "offset_end": 5,
+          "desc": ".5"
+        },
+        "equipements_telecom": {
+          "count": 16,
+          "offset_start": 6,
+          "offset_end": 21,
+          "desc": ".6 - .21"
+        },
+        "serveurs": {
+          "count": 8,
+          "offset_start": 22,
+          "offset_end": 29,
+          "desc": ".22 - .29"
+        },
+        "ressources_partagees": {
+          "count": 40,
+          "offset_start": 30,
+          "offset_end": 69,
+          "desc": ".30 - .69"
+        },
+        "invites": {
+          "count": 8,
+          "offset_start": 70,
+          "offset_end": 77,
+          "desc": ".70 - .77"
+        },
+        "utilisateurs": {
+          "count": 177,
+          "offset_start": 78,
+          "offset_end": 254,
+          "desc": ".78 - .254"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 255,
+          "offset_end": 255,
+          "desc": ".255"
+        }
+      }
+    },
+    "/25": {
+      "total_addresses": 128,
+      "mask_decimal": "255.255.255.128",
+      "wildcard": "0.0.0.127",
+      "categories": {
+        "routeurs": {
+          "count": 4,
+          "offset_start": 1,
+          "offset_end": 4,
+          "desc": ".1 - .4 (relatif)"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 5,
+          "offset_end": 5,
+          "desc": ".5 (relatif)"
+        },
+        "equipements_telecom": {
+          "count": 8,
+          "offset_start": 6,
+          "offset_end": 13,
+          "desc": ".6 - .13 (relatif)"
+        },
+        "serveurs": {
+          "count": 4,
+          "offset_start": 14,
+          "offset_end": 17,
+          "desc": ".14 - .17 (relatif)"
+        },
+        "ressources_partagees": {
+          "count": 20,
+          "offset_start": 18,
+          "offset_end": 37,
+          "desc": ".18 - .37 (relatif)"
+        },
+        "invites": {
+          "count": 4,
+          "offset_start": 38,
+          "offset_end": 41,
+          "desc": ".38 - .41 (relatif)"
+        },
+        "utilisateurs": {
+          "count": 85,
+          "offset_start": 42,
+          "offset_end": 126,
+          "desc": ".42 - .126 (relatif)"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 127,
+          "offset_end": 127,
+          "desc": ".127 (relatif)"
+        }
+      }
+    },
+    "/26": {
+      "total_addresses": 64,
+      "mask_decimal": "255.255.255.192",
+      "wildcard": "0.0.0.63",
+      "categories": {
+        "routeurs": {
+          "count": 2,
+          "offset_start": 1,
+          "offset_end": 2,
+          "desc": ".1 - .2 (relatif)"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 3,
+          "offset_end": 3,
+          "desc": ".3 (relatif)"
+        },
+        "equipements_telecom": {
+          "count": 4,
+          "offset_start": 4,
+          "offset_end": 7,
+          "desc": ".4 - .7 (relatif)"
+        },
+        "serveurs": {
+          "count": 4,
+          "offset_start": 8,
+          "offset_end": 11,
+          "desc": ".8 - .11 (relatif)"
+        },
+        "ressources_partagees": {
+          "count": 12,
+          "offset_start": 12,
+          "offset_end": 23,
+          "desc": ".12 - .23 (relatif)"
+        },
+        "invites": {
+          "count": 4,
+          "offset_start": 24,
+          "offset_end": 27,
+          "desc": ".24 - .27 (relatif)"
+        },
+        "utilisateurs": {
+          "count": 35,
+          "offset_start": 28,
+          "offset_end": 62,
+          "desc": ".28 - .62 (relatif)"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 63,
+          "offset_end": 63,
+          "desc": ".63 (relatif)"
+        }
+      }
+    },
+    "/27": {
+      "total_addresses": 32,
+      "mask_decimal": "255.255.255.224",
+      "wildcard": "0.0.0.31",
+      "categories": {
+        "routeurs": {
+          "count": 2,
+          "offset_start": 1,
+          "offset_end": 2,
+          "desc": ".1 - .2 (relatif)"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 3,
+          "offset_end": 3,
+          "desc": ".3 (relatif)"
+        },
+        "equipements_telecom": {
+          "count": 2,
+          "offset_start": 4,
+          "offset_end": 5,
+          "desc": ".4 - .5 (relatif)"
+        },
+        "serveurs": {
+          "count": 2,
+          "offset_start": 6,
+          "offset_end": 7,
+          "desc": ".6 - .7 (relatif)"
+        },
+        "ressources_partagees": {
+          "count": 6,
+          "offset_start": 8,
+          "offset_end": 13,
+          "desc": ".8 - .13 (relatif)"
+        },
+        "invites": {
+          "count": 2,
+          "offset_start": 14,
+          "offset_end": 15,
+          "desc": ".14 - .15 (relatif)"
+        },
+        "utilisateurs": {
+          "count": 15,
+          "offset_start": 16,
+          "offset_end": 30,
+          "desc": ".16 - .30 (relatif)"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 31,
+          "offset_end": 31,
+          "desc": ".31 (relatif)"
+        }
+      }
+    },
+    "/28": {
+      "total_addresses": 16,
+      "mask_decimal": "255.255.255.240",
+      "wildcard": "0.0.0.15",
+      "categories": {
+        "routeurs": {
+          "count": 2,
+          "offset_start": 1,
+          "offset_end": 2,
+          "desc": ".1 - .2 (relatif)"
+        },
+        "maintenance": {
+          "count": 1,
+          "offset_start": 3,
+          "offset_end": 3,
+          "desc": ".3 (relatif)"
+        },
+        "equipements_telecom": {
+          "count": 2,
+          "offset_start": 4,
+          "offset_end": 5,
+          "desc": ".4 - .5 (relatif)"
+        },
+        "serveurs": {
+          "count": 2,
+          "offset_start": 6,
+          "offset_end": 7,
+          "desc": ".6 - .7 (relatif)"
+        },
+        "ressources_partagees": {
+          "count": 2,
+          "offset_start": 8,
+          "offset_end": 9,
+          "desc": ".8 - .9 (relatif)"
+        },
+        "invites": {
+          "count": 2,
+          "offset_start": 10,
+          "offset_end": 11,
+          "desc": ".10 - .11 (relatif)"
+        },
+        "utilisateurs": {
+          "count": 3,
+          "offset_start": 12,
+          "offset_end": 14,
+          "desc": ".12 - .14 (relatif)"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 15,
+          "offset_end": 15,
+          "desc": ".15 (relatif)"
+        }
+      }
+    },
+    "/29": {
+      "total_addresses": 8,
+      "mask_decimal": "255.255.255.248",
+      "wildcard": "0.0.0.7",
+      "categories": {
+        "routeurs": {
+          "count": 2,
+          "offset_start": 1,
+          "offset_end": 2,
+          "desc": ".1 - .2 (relatif)"
+        },
+        "maintenance": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "equipements_telecom": {
+          "count": 2,
+          "offset_start": 3,
+          "offset_end": 4,
+          "desc": ".3 - .4 (relatif)"
+        },
+        "serveurs": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "ressources_partagees": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "invites": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "utilisateurs": {
+          "count": 2,
+          "offset_start": 5,
+          "offset_end": 6,
+          "desc": ".5 - .6 (relatif)"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 7,
+          "offset_end": 7,
+          "desc": ".7 (relatif)"
+        }
+      }
+    },
+    "/30": {
+      "total_addresses": 4,
+      "mask_decimal": "255.255.255.252",
+      "wildcard": "0.0.0.3",
+      "categories": {
+        "routeurs": {
+          "count": 2,
+          "offset_start": 1,
+          "offset_end": 2,
+          "desc": ".1 - .2 (relatif)"
+        },
+        "maintenance": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "equipements_telecom": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "serveurs": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "ressources_partagees": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "invites": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "utilisateurs": {
+          "count": 0,
+          "offset_start": null,
+          "offset_end": null,
+          "desc": "N/A"
+        },
+        "broadcast": {
+          "count": 1,
+          "offset_start": 3,
+          "offset_end": 3,
+          "desc": ".3 (relatif)"
+        }
+      }
+    }
+  },
+  "rooms": {
+    "FR31": {
+      "room_code": "FR31",
+      "name": "Salle Réseau FR31",
+      "authorized_router_ip_range_on_fixed_net": "10.136.0.30 - 10.136.0.49",
+      "eigrp_as_fixed": 65100,
+      "eigrp_as_isolated": 65200,
+      "fixed_network_A00": {
+        "id": "A00",
+        "network": "10.136.0.0",
+        "cidr": "/22",
+        "mask": "255.255.252.0",
+        "router_gateway": "10.136.0.1",
+        "station_range": [
+          "10.136.1.30",
+          "10.136.3.254"
+        ],
+        "dhcp": true
+      },
+      "isolated_network_A99": {
+        "id": "A99",
+        "description": "Prises 17 à 32 : réseaux isolés les uns des autres",
+        "network": "172.16.0.0",
+        "cidr": "/24",
+        "mask": "255.255.255.0",
+        "router_gateway": "172.16.0.1",
+        "station_range": [
+          "172.16.0.78",
+          "172.16.0.254"
+        ],
+        "dhcp": true,
+        "allowed_outbound_routes": [
+          "172.16.0.0/20",
+          "192.168.0.0/16"
+        ]
+      },
+      "tables": {
+        "FR31-1": [
+          {
+            "id": "A01",
+            "network": "10.136.8.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.8.1",
+            "station_range": [
+              "10.136.8.28",
+              "10.136.8.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A02",
+            "network": "10.136.8.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.8.65",
+            "station_range": [
+              "10.136.8.92",
+              "10.136.8.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A03",
+            "network": "10.136.8.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.8.129",
+            "station_range": [
+              "10.136.8.156",
+              "10.136.8.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A04",
+            "network": "10.136.8.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.8.193",
+            "station_range": [
+              "10.136.8.220",
+              "10.136.8.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A05",
+            "network": "10.136.9.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.9.1",
+            "station_range": [
+              "10.136.9.28",
+              "10.136.9.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A06",
+            "network": "10.136.9.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.9.65",
+            "station_range": [
+              "10.136.9.92",
+              "10.136.9.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A07",
+            "network": "10.136.9.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.9.129",
+            "station_range": [
+              "10.136.9.156",
+              "10.136.9.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A08",
+            "network": "10.136.9.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.9.193",
+            "station_range": [
+              "10.136.9.220",
+              "10.136.9.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A09",
+            "network": "10.136.10.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.10.1",
+            "station_range": [
+              "10.136.10.42",
+              "10.136.10.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A10",
+            "network": "10.136.10.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.10.129",
+            "station_range": [
+              "10.136.10.170",
+              "10.136.10.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A11",
+            "network": "10.136.11.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.11.1",
+            "station_range": [
+              "10.136.11.42",
+              "10.136.11.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A12",
+            "network": "10.136.11.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.11.129",
+            "station_range": [
+              "10.136.11.144",
+              "10.136.11.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A13",
+            "network": "10.136.11.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.11.161",
+            "station_range": [
+              "10.136.11.176",
+              "10.136.11.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A14",
+            "network": "10.136.11.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.11.193",
+            "station_range": [
+              "10.136.11.208",
+              "10.136.11.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "A15",
+            "network": "10.136.11.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.11.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "A16",
+            "network": "10.136.11.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.11.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "A17",
+            "network": "10.136.11.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.11.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "A18",
+            "network": "10.136.11.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.11.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ],
+        "FR31-2": [
+          {
+            "id": "B01",
+            "network": "10.136.12.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.12.1",
+            "station_range": [
+              "10.136.12.28",
+              "10.136.12.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B02",
+            "network": "10.136.12.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.12.65",
+            "station_range": [
+              "10.136.12.92",
+              "10.136.12.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B03",
+            "network": "10.136.12.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.12.129",
+            "station_range": [
+              "10.136.12.156",
+              "10.136.12.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B04",
+            "network": "10.136.12.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.12.193",
+            "station_range": [
+              "10.136.12.220",
+              "10.136.12.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B05",
+            "network": "10.136.13.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.13.1",
+            "station_range": [
+              "10.136.13.28",
+              "10.136.13.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B06",
+            "network": "10.136.13.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.13.65",
+            "station_range": [
+              "10.136.13.92",
+              "10.136.13.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B07",
+            "network": "10.136.13.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.13.129",
+            "station_range": [
+              "10.136.13.156",
+              "10.136.13.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B08",
+            "network": "10.136.13.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.13.193",
+            "station_range": [
+              "10.136.13.220",
+              "10.136.13.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B09",
+            "network": "10.136.14.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.14.1",
+            "station_range": [
+              "10.136.14.42",
+              "10.136.14.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B10",
+            "network": "10.136.14.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.14.129",
+            "station_range": [
+              "10.136.14.170",
+              "10.136.14.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B11",
+            "network": "10.136.15.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.15.1",
+            "station_range": [
+              "10.136.15.42",
+              "10.136.15.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B12",
+            "network": "10.136.15.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.15.129",
+            "station_range": [
+              "10.136.15.144",
+              "10.136.15.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B13",
+            "network": "10.136.15.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.15.161",
+            "station_range": [
+              "10.136.15.176",
+              "10.136.15.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B14",
+            "network": "10.136.15.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.15.193",
+            "station_range": [
+              "10.136.15.208",
+              "10.136.15.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "B15",
+            "network": "10.136.15.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.15.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "B16",
+            "network": "10.136.15.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.15.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "B17",
+            "network": "10.136.15.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.15.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "B18",
+            "network": "10.136.15.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.15.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ]
+      }
+    },
+    "FR27": {
+      "room_code": "FR27",
+      "name": "Salle Réseau FR27",
+      "authorized_router_ip_range_on_fixed_net": "10.136.0.50 - 10.136.0.69",
+      "eigrp_as_fixed": 65100,
+      "eigrp_as_isolated": 65200,
+      "fixed_network_A00": {
+        "id": "A00",
+        "network": "10.136.0.0",
+        "cidr": "/22",
+        "mask": "255.255.252.0",
+        "router_gateway": "10.136.0.1",
+        "station_range": [
+          "10.136.1.30",
+          "10.136.3.254"
+        ],
+        "dhcp": true
+      },
+      "isolated_network_A99": {
+        "id": "A99",
+        "description": "Prises 17 à 32 : réseaux isolés les uns des autres",
+        "network": "172.16.0.0",
+        "cidr": "/24",
+        "mask": "255.255.255.0",
+        "router_gateway": "172.16.0.1",
+        "station_range": [
+          "172.16.0.78",
+          "172.16.0.254"
+        ],
+        "dhcp": true,
+        "allowed_outbound_routes": [
+          "172.16.0.0/20",
+          "192.168.0.0/16"
+        ]
+      },
+      "tables": {
+        "FR27-1": [
+          {
+            "id": "C01",
+            "network": "10.136.224.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.224.1",
+            "station_range": [
+              "10.136.224.28",
+              "10.136.224.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C02",
+            "network": "10.136.224.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.224.65",
+            "station_range": [
+              "10.136.224.92",
+              "10.136.224.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C03",
+            "network": "10.136.224.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.224.129",
+            "station_range": [
+              "10.136.224.156",
+              "10.136.224.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C04",
+            "network": "10.136.224.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.224.193",
+            "station_range": [
+              "10.136.224.220",
+              "10.136.224.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C05",
+            "network": "10.136.225.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.225.1",
+            "station_range": [
+              "10.136.225.28",
+              "10.136.225.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C06",
+            "network": "10.136.225.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.225.65",
+            "station_range": [
+              "10.136.225.92",
+              "10.136.225.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C07",
+            "network": "10.136.225.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.225.129",
+            "station_range": [
+              "10.136.225.156",
+              "10.136.225.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C08",
+            "network": "10.136.225.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.225.193",
+            "station_range": [
+              "10.136.225.220",
+              "10.136.225.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C09",
+            "network": "10.136.226.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.226.1",
+            "station_range": [
+              "10.136.226.42",
+              "10.136.226.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C10",
+            "network": "10.136.226.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.226.129",
+            "station_range": [
+              "10.136.226.170",
+              "10.136.226.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C11",
+            "network": "10.136.227.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.227.1",
+            "station_range": [
+              "10.136.227.42",
+              "10.136.227.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C12",
+            "network": "10.136.227.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.227.129",
+            "station_range": [
+              "10.136.227.144",
+              "10.136.227.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C13",
+            "network": "10.136.227.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.227.161",
+            "station_range": [
+              "10.136.227.176",
+              "10.136.227.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C14",
+            "network": "10.136.227.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.227.193",
+            "station_range": [
+              "10.136.227.208",
+              "10.136.227.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "C15",
+            "network": "10.136.227.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.227.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "C16",
+            "network": "10.136.227.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.227.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "C17",
+            "network": "10.136.227.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.227.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "C18",
+            "network": "10.136.227.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.227.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ],
+        "FR27-2": [
+          {
+            "id": "D01",
+            "network": "10.136.228.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.228.1",
+            "station_range": [
+              "10.136.228.28",
+              "10.136.228.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D02",
+            "network": "10.136.228.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.228.65",
+            "station_range": [
+              "10.136.228.92",
+              "10.136.228.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D03",
+            "network": "10.136.228.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.228.129",
+            "station_range": [
+              "10.136.228.156",
+              "10.136.228.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D04",
+            "network": "10.136.228.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.228.193",
+            "station_range": [
+              "10.136.228.220",
+              "10.136.228.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D05",
+            "network": "10.136.229.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.229.1",
+            "station_range": [
+              "10.136.229.28",
+              "10.136.229.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D06",
+            "network": "10.136.229.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.229.65",
+            "station_range": [
+              "10.136.229.92",
+              "10.136.229.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D07",
+            "network": "10.136.229.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.229.129",
+            "station_range": [
+              "10.136.229.156",
+              "10.136.229.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D08",
+            "network": "10.136.229.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.229.193",
+            "station_range": [
+              "10.136.229.220",
+              "10.136.229.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D09",
+            "network": "10.136.230.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.230.1",
+            "station_range": [
+              "10.136.230.42",
+              "10.136.230.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D10",
+            "network": "10.136.230.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.230.129",
+            "station_range": [
+              "10.136.230.170",
+              "10.136.230.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D11",
+            "network": "10.136.231.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.231.1",
+            "station_range": [
+              "10.136.231.42",
+              "10.136.231.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D12",
+            "network": "10.136.231.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.231.129",
+            "station_range": [
+              "10.136.231.144",
+              "10.136.231.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D13",
+            "network": "10.136.231.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.231.161",
+            "station_range": [
+              "10.136.231.176",
+              "10.136.231.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D14",
+            "network": "10.136.231.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.231.193",
+            "station_range": [
+              "10.136.231.208",
+              "10.136.231.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "D15",
+            "network": "10.136.231.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.231.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "D16",
+            "network": "10.136.231.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.231.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "D17",
+            "network": "10.136.231.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.231.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "D18",
+            "network": "10.136.231.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.231.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ]
+      }
+    },
+    "FR21": {
+      "room_code": "FR21",
+      "name": "Salle Réseau FR21",
+      "authorized_router_ip_range_on_fixed_net": "10.136.0.70 - 10.136.0.89",
+      "eigrp_as_fixed": 65100,
+      "eigrp_as_isolated": 65200,
+      "fixed_network_A00": {
+        "id": "A00",
+        "network": "10.136.0.0",
+        "cidr": "/22",
+        "mask": "255.255.252.0",
+        "router_gateway": "10.136.0.1",
+        "station_range": [
+          "10.136.1.30",
+          "10.136.3.254"
+        ],
+        "dhcp": true
+      },
+      "isolated_network_A99": {
+        "id": "A99",
+        "description": "Prises 17 à 32 : réseaux isolés les uns des autres",
+        "network": "172.16.0.0",
+        "cidr": "/24",
+        "mask": "255.255.255.0",
+        "router_gateway": "172.16.0.1",
+        "station_range": [
+          "172.16.0.78",
+          "172.16.0.254"
+        ],
+        "dhcp": true,
+        "allowed_outbound_routes": [
+          "172.16.0.0/20",
+          "192.168.0.0/16"
+        ]
+      },
+      "tables": {
+        "FR21-1": [
+          {
+            "id": "E01",
+            "network": "10.136.72.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.72.1",
+            "station_range": [
+              "10.136.72.28",
+              "10.136.72.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E02",
+            "network": "10.136.72.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.72.65",
+            "station_range": [
+              "10.136.72.92",
+              "10.136.72.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E03",
+            "network": "10.136.72.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.72.129",
+            "station_range": [
+              "10.136.72.156",
+              "10.136.72.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E04",
+            "network": "10.136.72.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.72.193",
+            "station_range": [
+              "10.136.72.220",
+              "10.136.72.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E05",
+            "network": "10.136.73.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.73.1",
+            "station_range": [
+              "10.136.73.28",
+              "10.136.73.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E06",
+            "network": "10.136.73.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.73.65",
+            "station_range": [
+              "10.136.73.92",
+              "10.136.73.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E07",
+            "network": "10.136.73.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.73.129",
+            "station_range": [
+              "10.136.73.156",
+              "10.136.73.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E08",
+            "network": "10.136.73.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.73.193",
+            "station_range": [
+              "10.136.73.220",
+              "10.136.73.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E09",
+            "network": "10.136.74.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.74.1",
+            "station_range": [
+              "10.136.74.42",
+              "10.136.74.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E10",
+            "network": "10.136.74.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.74.129",
+            "station_range": [
+              "10.136.74.170",
+              "10.136.74.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E11",
+            "network": "10.136.75.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.75.1",
+            "station_range": [
+              "10.136.75.42",
+              "10.136.75.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E12",
+            "network": "10.136.75.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.75.129",
+            "station_range": [
+              "10.136.75.144",
+              "10.136.75.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E13",
+            "network": "10.136.75.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.75.161",
+            "station_range": [
+              "10.136.75.176",
+              "10.136.75.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E14",
+            "network": "10.136.75.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.75.193",
+            "station_range": [
+              "10.136.75.208",
+              "10.136.75.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "E15",
+            "network": "10.136.75.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.75.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "E16",
+            "network": "10.136.75.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.75.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "E17",
+            "network": "10.136.75.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.75.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "E18",
+            "network": "10.136.75.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.75.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ],
+        "FR21-2": [
+          {
+            "id": "F01",
+            "network": "10.136.76.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.76.1",
+            "station_range": [
+              "10.136.76.28",
+              "10.136.76.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F02",
+            "network": "10.136.76.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.76.65",
+            "station_range": [
+              "10.136.76.92",
+              "10.136.76.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F03",
+            "network": "10.136.76.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.76.129",
+            "station_range": [
+              "10.136.76.156",
+              "10.136.76.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F04",
+            "network": "10.136.76.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.76.193",
+            "station_range": [
+              "10.136.76.220",
+              "10.136.76.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F05",
+            "network": "10.136.77.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.77.1",
+            "station_range": [
+              "10.136.77.28",
+              "10.136.77.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F06",
+            "network": "10.136.77.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.77.65",
+            "station_range": [
+              "10.136.77.92",
+              "10.136.77.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F07",
+            "network": "10.136.77.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.77.129",
+            "station_range": [
+              "10.136.77.156",
+              "10.136.77.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F08",
+            "network": "10.136.77.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.77.193",
+            "station_range": [
+              "10.136.77.220",
+              "10.136.77.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F09",
+            "network": "10.136.78.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.78.1",
+            "station_range": [
+              "10.136.78.42",
+              "10.136.78.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F10",
+            "network": "10.136.78.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.78.129",
+            "station_range": [
+              "10.136.78.170",
+              "10.136.78.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F11",
+            "network": "10.136.79.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.79.1",
+            "station_range": [
+              "10.136.79.42",
+              "10.136.79.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F12",
+            "network": "10.136.79.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.79.129",
+            "station_range": [
+              "10.136.79.144",
+              "10.136.79.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F13",
+            "network": "10.136.79.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.79.161",
+            "station_range": [
+              "10.136.79.176",
+              "10.136.79.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F14",
+            "network": "10.136.79.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.79.193",
+            "station_range": [
+              "10.136.79.208",
+              "10.136.79.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "F15",
+            "network": "10.136.79.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.79.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "F16",
+            "network": "10.136.79.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.79.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "F17",
+            "network": "10.136.79.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.79.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "F18",
+            "network": "10.136.79.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.79.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ]
+      }
+    },
+    "FR13": {
+      "room_code": "FR13",
+      "name": "Salle Réseau FR13",
+      "authorized_router_ip_range_on_fixed_net": "10.136.0.110 - 10.136.0.129",
+      "eigrp_as_fixed": 65100,
+      "eigrp_as_isolated": 65200,
+      "fixed_network_A00": {
+        "id": "A00",
+        "network": "10.136.0.0",
+        "cidr": "/22",
+        "mask": "255.255.252.0",
+        "router_gateway": "10.136.0.1",
+        "station_range": [
+          "10.136.1.30",
+          "10.136.3.254"
+        ],
+        "dhcp": true
+      },
+      "isolated_network_A99": {
+        "id": "A99",
+        "description": "Prises 17 à 32 : réseaux isolés les uns des autres",
+        "network": "172.16.0.0",
+        "cidr": "/24",
+        "mask": "255.255.255.0",
+        "router_gateway": "172.16.0.1",
+        "station_range": [
+          "172.16.0.78",
+          "172.16.0.254"
+        ],
+        "dhcp": true,
+        "allowed_outbound_routes": [
+          "172.16.0.0/20",
+          "192.168.0.0/16"
+        ]
+      },
+      "tables": {
+        "FR13-1": [
+          {
+            "id": "G01",
+            "network": "10.136.192.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.192.1",
+            "station_range": [
+              "10.136.192.28",
+              "10.136.192.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G02",
+            "network": "10.136.192.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.192.65",
+            "station_range": [
+              "10.136.192.92",
+              "10.136.192.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G03",
+            "network": "10.136.192.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.192.129",
+            "station_range": [
+              "10.136.192.156",
+              "10.136.192.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G04",
+            "network": "10.136.192.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.192.193",
+            "station_range": [
+              "10.136.192.220",
+              "10.136.192.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G05",
+            "network": "10.136.193.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.193.1",
+            "station_range": [
+              "10.136.193.28",
+              "10.136.193.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G06",
+            "network": "10.136.193.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.193.65",
+            "station_range": [
+              "10.136.193.92",
+              "10.136.193.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G07",
+            "network": "10.136.193.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.193.129",
+            "station_range": [
+              "10.136.193.156",
+              "10.136.193.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G08",
+            "network": "10.136.193.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.193.193",
+            "station_range": [
+              "10.136.193.220",
+              "10.136.193.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G09",
+            "network": "10.136.194.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.194.1",
+            "station_range": [
+              "10.136.194.42",
+              "10.136.194.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G10",
+            "network": "10.136.194.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.194.129",
+            "station_range": [
+              "10.136.194.170",
+              "10.136.194.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G11",
+            "network": "10.136.195.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.195.1",
+            "station_range": [
+              "10.136.195.42",
+              "10.136.195.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G12",
+            "network": "10.136.195.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.195.129",
+            "station_range": [
+              "10.136.195.144",
+              "10.136.195.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G13",
+            "network": "10.136.195.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.195.161",
+            "station_range": [
+              "10.136.195.176",
+              "10.136.195.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G14",
+            "network": "10.136.195.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.195.193",
+            "station_range": [
+              "10.136.195.208",
+              "10.136.195.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "G15",
+            "network": "10.136.195.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.195.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "G16",
+            "network": "10.136.195.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.195.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "G17",
+            "network": "10.136.195.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.195.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "G18",
+            "network": "10.136.195.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.195.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ],
+        "FR13-2": [
+          {
+            "id": "H01",
+            "network": "10.136.196.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.196.1",
+            "station_range": [
+              "10.136.196.28",
+              "10.136.196.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H02",
+            "network": "10.136.196.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.196.65",
+            "station_range": [
+              "10.136.196.92",
+              "10.136.196.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H03",
+            "network": "10.136.196.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.196.129",
+            "station_range": [
+              "10.136.196.156",
+              "10.136.196.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H04",
+            "network": "10.136.196.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.196.193",
+            "station_range": [
+              "10.136.196.220",
+              "10.136.196.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H05",
+            "network": "10.136.197.0",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.197.1",
+            "station_range": [
+              "10.136.197.28",
+              "10.136.197.62"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H06",
+            "network": "10.136.197.64",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.197.65",
+            "station_range": [
+              "10.136.197.92",
+              "10.136.197.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H07",
+            "network": "10.136.197.128",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.197.129",
+            "station_range": [
+              "10.136.197.156",
+              "10.136.197.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H08",
+            "network": "10.136.197.192",
+            "prefix": "/26",
+            "mask": "255.255.255.192",
+            "router": "10.136.197.193",
+            "station_range": [
+              "10.136.197.220",
+              "10.136.197.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H09",
+            "network": "10.136.198.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.198.1",
+            "station_range": [
+              "10.136.198.42",
+              "10.136.198.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H10",
+            "network": "10.136.198.128",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.198.129",
+            "station_range": [
+              "10.136.198.170",
+              "10.136.198.254"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H11",
+            "network": "10.136.199.0",
+            "prefix": "/25",
+            "mask": "255.255.255.128",
+            "router": "10.136.199.1",
+            "station_range": [
+              "10.136.199.42",
+              "10.136.199.126"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H12",
+            "network": "10.136.199.128",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.199.129",
+            "station_range": [
+              "10.136.199.144",
+              "10.136.199.158"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H13",
+            "network": "10.136.199.160",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.199.161",
+            "station_range": [
+              "10.136.199.176",
+              "10.136.199.190"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H14",
+            "network": "10.136.199.192",
+            "prefix": "/27",
+            "mask": "255.255.255.224",
+            "router": "10.136.199.193",
+            "station_range": [
+              "10.136.199.208",
+              "10.136.199.222"
+            ],
+            "dhcp": true
+          },
+          {
+            "id": "H15",
+            "network": "10.136.199.224",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.199.225",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "H16",
+            "network": "10.136.199.232",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.199.233",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "H17",
+            "network": "10.136.199.240",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.199.241",
+            "station_range": null,
+            "dhcp": false
+          },
+          {
+            "id": "H18",
+            "network": "10.136.199.248",
+            "prefix": "/29",
+            "mask": "255.255.255.248",
+            "router": "10.136.199.249",
+            "station_range": null,
+            "dhcp": false
+          }
+        ]
+      }
+    }
+  },
+  "legacy_160_53_allocation_plan": {
+    "description": "Matrice de répartition historique / examens sur la plage 160.53.x.y (Page 13 de l'aide-mémoire)",
+    "ipx_network_format": "x.y -> réseau IPX = x*2 ou équivalent hexadécimal Novell A0.35.xx",
+    "dns_servers": [
+      "10.136.232.240",
+      "10.136.232.250"
+    ],
+    "wins_servers": [
+      "160.53.236.30",
+      "160.53.236.60"
+    ]
+  }
+}

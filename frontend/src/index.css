@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  --cisco-blue: #396C85;
+  --cisco-dark: #314B58;
+  --cisco-light: #E8F1F5;
+  --cisco-red: #C0392B;
+  --cisco-green: #27AE60;
+  --cisco-orange: #E67E22;
+  --cisco-purple: #8E44AD;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
